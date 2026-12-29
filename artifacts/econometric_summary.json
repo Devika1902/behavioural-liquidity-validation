@@ -1,0 +1,20 @@
+{
+  "observations": 360000,
+  "accounts": 10000,
+  "clusters": 10000,
+  "formula": "withdrawal_event ~ rate_gap_pct * C(segment) + macro_stress * C(segment) + post_regime * C(segment) + tenure_months + rate_sensitivity",
+  "standard_errors": "sandwich cluster-robust by account; finite-sample correction enabled",
+  "rate_gap_baseline_odds_ratio_per_pp": 1.2892970679349134,
+  "rate_gap_baseline_or_ci95": [
+    0.9843600495497521,
+    1.688698083740698
+  ],
+  "rate_gap_baseline_pvalue": 0.06496841910045621,
+  "joint_regime_break_wald_statistic": 101.74943187196953,
+  "joint_regime_break_df": 6,
+  "joint_regime_break_pvalue": 1.0825162555946583e-19,
+  "break_month_index_zero_based": 28,
+  "break_month_number_one_based": 29,
+  "max_vif": 1.285548086492498,
+  "interpretation_scope": "Associations in a seeded synthetic panel; the regime date is set by the generator and these estimates are not causal evidence."
+}

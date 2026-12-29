@@ -49,7 +49,7 @@ def generate_panel(accounts: int, months: int, seed: int) -> pd.DataFrame:
         frac = np.where(withdrawn == 1, rng.beta(2.0, 5.0 / regime, accounts), 0.0)
         amount = balance * frac
         rows.append(pd.DataFrame({"account_id": np.arange(accounts), "month": month,
-            "segment": seg, "balance": balance, "tenure_months": tenure,
+            "segment": seg, "balance": balance, "tenure_months": tenure, "rate_sensitivity": sensitivity,
             "rate_gap_pct": rate_gap, "macro_stress": macro,
             "withdrawal_event": withdrawn, "withdrawal_amount": amount,
             "withdrawal_fraction": frac}))
@@ -94,7 +94,7 @@ def run(output: Path, accounts: int = 10000, months: int = 36, simulations: int 
     segment["outflow_bias_pct"] = (segment.predicted_outflow / segment.actual_outflow.clip(lower=1) - 1) * 100
     write_csv(segment, output / "segment_backtest.csv")
 
-    # Scenario loss distribution: segment-specific cash outflow rates with shared market noise.
+    # Scenario loss distribution: segment-level event and severity draws under fixed scenario shocks.
     portfolio = panel[panel.month == months - 1].groupby("segment").balance.sum().to_dict()
     rng = np.random.default_rng(seed + 1)
     scenario_rows, mc_rows = [], []

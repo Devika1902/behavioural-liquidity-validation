@@ -32,4 +32,12 @@ with right:
     st.subheader("Stress scenarios")
     st.plotly_chart(px.bar(scenarios, x="scenario", y="p95_outflow", color="shortfall_probability", labels={"p95_outflow":"95th percentile outflow (EUR)"}), use_container_width=True)
 st.dataframe(scenarios, use_container_width=True, hide_index=True)
+if (ARTIFACTS / "econometric_marginal_effects.csv").exists():
+    st.subheader("Econometric marginal effects")
+    effects = pd.read_csv(ARTIFACTS / "econometric_marginal_effects.csv")
+    effects["label"] = effects.segment.str.replace("_", " ")
+    st.plotly_chart(px.bar(effects, x="label", y="average_probability_change_pp", error_y=effects.ci95_high_pp-effects.average_probability_change_pp, error_y_minus=effects.average_probability_change_pp-effects.ci95_low_pp, labels={"label":"Customer segment", "average_probability_change_pp":"Change in withdrawal probability (percentage points)"}), use_container_width=True)
+    st.caption("Change associated with a one percentage point increase in the rate gap; 95% confidence intervals use account-clustered covariance. Synthetic associations are not causal estimates.")
+if Path("independent_liquidity_validation_report.pdf").exists():
+    st.success("Structured validation report generated: independent_liquidity_validation_report.pdf")
 st.info("The reverse stress threshold is an illustrative one factor boundary. It is not a forecast or regulatory liquidity measure.")
