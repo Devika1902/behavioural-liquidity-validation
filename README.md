@@ -50,7 +50,7 @@ flowchart TD
 - **Stress layer:** eight named scenarios change the withdrawal intensity. Each scenario runs 10,000 draws. The output includes mean, 95th and 99th percentile outflow, and the share of draws over the buffer.
 - **Evidence and dashboard layer:** CSV and JSON files make the calculations inspectable. DuckDB writes the Monte Carlo draw export; the optional dashboard reads the output files and presents the backtest and stress results.
 
-## Quantified results, explained for a non-specialist
+## Quantified results
 
 The following are **measured outputs from this repository's seeded synthetic run**, not observed bank results. Run settings: 10,000 accounts, 36 months, six segments, seed `20261229`, and 10,000 draws for each of eight scenarios.
 
