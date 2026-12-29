@@ -1,0 +1,3 @@
+model,auc,brier,mae_amount,outflow_bias_pct
+historical_average,,,5858.48361635,-53.93740101
+logistic_challenger,0.62713899,0.02428814,5943.38949267,-54.43274096

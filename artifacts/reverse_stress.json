@@ -1,0 +1,9 @@
+{
+  "liquidity_buffer_eur": 700000000.0,
+  "test_portfolio_eur": 4098321932.989983,
+  "combined_scenario_rate_shock_pp": 2.5,
+  "combined_scenario_macro_stress": 1.5,
+  "withdrawal_multiplier_to_breach_expected_buffer": 4.797798140266954,
+  "implied_withdrawal_rate_at_breach": 0.17080161379350353,
+  "definition": "minimum common multiplier on a 2% baseline withdrawal rate that makes expected outflow exceed the illustrative buffer"
+}
